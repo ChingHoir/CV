@@ -1,13 +1,207 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Portfolio — redirecting</title>
-    <meta http-equiv="refresh" content="0; url=index.html">
-  </head>
-  <body>
-    Redirecting to <a href="home.html">Home</a>...
-    <script>location.replace('index.html');</script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resume — HIN ROTHANA</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .cv-grid { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; margin-top:3rem; }
+    .cv-sidebar .card { margin-bottom: 1.2rem; }
+    .s-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--blue);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-blue);
+      padding-bottom: .4rem;
+      margin-bottom: .8rem;
+    }
+    .contact-item { display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem;word-break:break-all; }
+    .contact-item i { color:var(--blue);width:13px;flex-shrink:0; }
+    .spill { display:flex;flex-wrap:wrap;gap:.4rem; }
+    .lang-row { display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem; }
+    .lang-dots { display:flex;gap:4px; }
+    .lang-dots span { width:6px;height:6px;border-radius:50%;background:var(--border); }
+    .lang-dots span.on { background:var(--blue);box-shadow:0 0 5px var(--blue); }
+    .sec-head {
+      font-family:var(--font-mono);font-size:.62rem;color:var(--blue);letter-spacing:.14em;
+      text-transform:uppercase;border-left:2px solid var(--blue);padding-left:.6rem;margin-bottom:1.1rem;
+    }
+    .proj-row {
+      display:grid;grid-template-columns:1fr 1fr;gap:.8rem;
+    }
+    .mini-proj { background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;transition:border-color .2s; }
+    .mini-proj:hover { border-color:var(--border-blue); }
+    .mini-proj h4 { font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.3rem; }
+    .mini-proj p { font-size:.72rem;color:var(--text-muted);line-height:1.6; }
+    .qual-item { display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.9rem; }
+    .qual-icon { width:32px;height:32px;border-radius:7px;background:rgba(43,127,255,.1);border:1px solid var(--border-blue);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:.8rem;flex-shrink:0; }
+    .qual-item h4 { font-size:.82rem;font-weight:700;color:#fff; }
+    .qual-item p { font-size:.72rem;color:var(--text-muted);margin-top:.1rem;line-height:1.5; }
+    .ref-card { background:rgba(43,127,255,.05);border:1px solid var(--border-blue);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:.9rem; }
+    .ref-av { width:40px;height:40px;border-radius:50%;background:rgba(43,127,255,.15);border:1px solid var(--border-blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;color:var(--blue);flex-shrink:0; }
+    .ref-name { font-weight:700;font-size:.88rem;color:#fff; }
+    .ref-role { font-size:.72rem;color:var(--blue);margin-top:.1rem; }
+    .ref-contact a { font-size:.72rem;color:var(--text-muted);text-decoration:none;display:block;margin-top:.2rem; }
+    .ref-contact a:hover { color:var(--cyan); }
+    .btn-dl { display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.72rem;color:var(--cyan);border:1px solid rgba(0,212,255,.3);border-radius:6px;padding:.5rem 1rem;text-decoration:none;transition:all .2s;background:rgba(0,212,255,.04);cursor:pointer; }
+    .btn-dl:hover { background:rgba(0,212,255,.08);border-color:var(--cyan); }
+    @media (max-width:800px) { .cv-grid { grid-template-columns:1fr; } .proj-row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="logo">HIN <span>ROTHANA</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="cv.html" class="active">Resume</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hire-badge">Available for Hire</div>
+  </header>
+
+  <main id="main">
+    <div class="section-wrap" style="min-height:unset">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div class="section-tag">Curriculum Vitae</div>
+          <h1 class="page-title">My <span class="accent">Resume</span></h1>
+        </div>
+        <button class="btn-dl" onclick="window.print()"><i class="fas fa-download"></i> Download PDF</button>
+      </div>
+
+      <div class="cv-grid">
+        <!-- Sidebar -->
+        <aside>
+          <div class="card">
+            <div class="s-label">Contact</div>
+            <div class="contact-item"><i class="fas fa-phone"></i>010 472 889</div>
+            <div class="contact-item"><i class="fas fa-envelope"></i>ratanahin11@gmail.com</div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i>St.110, Kakab, Pursenchey, Phnom Penh</div>
+            <div class="contact-item"><i class="fas fa-user"></i>Male · Student</div>
+            <div class="contact-item"><i class="fas fa-globe"></i>Khmer</div>
+          </div>
+          <div class="card">
+            <div class="s-label">Technical Skills</div>
+            <div class="spill">
+              <span class="skill-pill">Solid Edge</span>
+              <span class="skill-pill">AutoCAD</span>
+              <span class="skill-pill">MATLAB</span>
+              <span class="skill-pill">CFD</span>
+              <span class="skill-pill">Arduino</span>
+              <span class="skill-pill">DAKIN DS-HL2</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="s-label">Soft Skills</div>
+            <div class="spill">
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Leadership</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Teamwork</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Adaptability</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Critical Thinking</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Time Management</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="s-label">Languages</div>
+            <div class="lang-row"><span style="font-size:.8rem">Khmer</span><div class="lang-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div></div>
+            <div class="lang-row"><span style="font-size:.8rem">English</span><div class="lang-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></div>
+            <div class="lang-row"><span style="font-size:.8rem">French</span><div class="lang-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+          </div>
+          <div class="card">
+            <div class="s-label">Hobbies</div>
+            <div class="spill">
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Reading</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Gymnastics</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Music</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Traveling</span>
+              <span class="skill-pill" style="color:var(--text-muted);background:rgba(255,255,255,.04);border-color:var(--border)">Cooking</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <div>
+          <!-- Profile -->
+          <div style="margin-bottom:2rem">
+            <div class="sec-head">Profile</div>
+            <p style="font-size:.85rem;color:var(--text-muted);line-height:1.85">I am a flexible and friendly Mechanical Engineering student at the Institute of Technology of Cambodia. Strong in communication, self-improvement, and fast learning. Enthusiastic and dedicated, with a solid foundation in engineering principles, design, and technical drawing. Eager to apply classroom knowledge to real-world challenges through a hands-on internship — committed to learning, teamwork, and contributing to engineering projects.</p>
+          </div>
+
+          <!-- Education -->
+          <div style="margin-bottom:2rem">
+            <div class="sec-head">Education</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-year">2022 – Now</div>
+                <div class="tl-body">
+                  <div class="tl-title">B.Eng. Industrial &amp; Mechanical Engineering</div>
+                  <div class="tl-org">Institute of Technology of Cambodia (ITC)</div>
+                  <div class="tl-desc"><ul>
+                    <li>Fluid Mechanics — turbine blade flow analysis</li>
+                    <li>Mechanical Design — stress analysis &amp; material selection</li>
+                    <li>Engineering Drawing &amp; CAD (Solid Edge, AutoCAD)</li>
+                  </ul></div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2021 – 2022</div>
+                <div class="tl-body">
+                  <div class="tl-title">High School Diploma</div>
+                  <div class="tl-org">Kampong Thmor High School, Kampong Thom Province</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div style="margin-bottom:2rem">
+            <div class="sec-head">Projects</div>
+            <div class="proj-row">
+              <div class="mini-proj"><h4>Drone Aerodynamic Simulation</h4><p>CFD &amp; MATLAB aerodynamic analysis on drone geometry — lift, drag &amp; airflow study.</p></div>
+              <div class="mini-proj"><h4>Wind Turbine Student Project</h4><p>Small-scale turbine design applying fluid mechanics &amp; structural analysis.</p></div>
+              <div class="mini-proj"><h4>Footstep Power Generation</h4><p>Arduino-powered prototype harvesting mechanical energy from footsteps.</p></div>
+              <div class="mini-proj"><h4>Miniweel Robot</h4><p>Miniature wheeled robot integrating mechanical &amp; electronic components.</p></div>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div style="margin-bottom:2rem">
+            <div class="sec-head">Certifications &amp; Training</div>
+            <div class="qual-item"><div class="qual-icon"><i class="fas fa-code"></i></div><div><h4>MATLAB Onramp — MathWorks</h4><p>Successfully completed the official MATLAB Onramp training course.</p></div></div>
+            <div class="qual-item"><div class="qual-icon"><i class="fas fa-cube"></i></div><div><h4>Solid Edge Association Level — Siemens</h4><p>Completed Siemens Digital Industries Software CAD certification.</p></div></div>
+            <div class="qual-item"><div class="qual-icon"><i class="fas fa-thermometer-half"></i></div><div><h4>DAKIN Heat Load Software DS-HL2 — ITC</h4><p>Attended and completed DS-HL2 training at ITC.</p></div></div>
+          </div>
+
+          <!-- Reference -->
+          <div>
+            <div class="sec-head">Reference</div>
+            <div class="ref-card">
+              <div class="ref-av">MM</div>
+              <div>
+                <div class="ref-name">Mr. Mut Mesa</div>
+                <div class="ref-role">Professor at Institute of Technology of Cambodia</div>
+                <div class="ref-contact">
+                  <a href="tel:0969488254"><i class="fas fa-phone" style="width:12px;color:var(--blue);margin-right:4px"></i>0969 488 254</a>
+                  <a href="mailto:mesamut@itc.edu.kh"><i class="fas fa-envelope" style="width:12px;color:var(--blue);margin-right:4px"></i>mesamut@itc.edu.kh</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2025 HIN ROTHANA | Portfolio Website</footer>
+</body>
 </html>

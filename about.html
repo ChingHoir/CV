@@ -6,38 +6,115 @@
   <title>About — HIN ROTHANA</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .about-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.85; }
+    .about-text p + p { margin-top: 1rem; }
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    .detail-row i { color: var(--blue); width: 16px; }
+    .detail-label { color: var(--text-muted); min-width: 80px; }
+    .detail-val { color: var(--text); font-weight: 600; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <div class="logo">HIN ROTHANA</div>
-    <nav role="navigation" aria-label="Main navigation">
+    <div class="logo">HIN <span>ROTHANA</span></div>
+    <nav>
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <a href="about.html" class="active">About</a>
+      <a href="cv.html">Resume</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <div class="hire-badge">Available for Hire</div>
   </header>
 
   <main id="main">
-    <section class="about">
-      <h2 class="title">About Me</h2>
-      <p>
-
-    I am Kind of a flexible and friendly person. I am good at communicating with other
-people, self-improvement, doing research and fast learner also.Enthusiastic and
-dedicated Mechanical Engineering student with a strong foundation in
-engineering principles, design, and technical drawing. Eager to apply classroom
-knowledge to real-world challenges through a hands-on internship experience.
-Committed to learning, teamwork, and contributing effectively to engineering
-projects.
-      </p>
-    </section>
+    <div class="section-wrap">
+      <div class="section-tag">About Me</div>
+      <h1 class="page-title" style="margin-bottom:3rem">Who I <span class="accent">Am</span></h1>
+      <div class="about-grid">
+        <div>
+          <div class="about-text">
+            <p>I am a flexible and friendly Mechanical Engineering student at the Institute of Technology of Cambodia. I am good at communicating with others, self-improvement, doing research, and I am a fast learner.</p>
+            <p>Enthusiastic and dedicated, I have built a strong foundation in engineering principles, design, and technical drawing. I am eager to apply classroom knowledge to real-world challenges through a hands-on internship experience.</p>
+            <p>Committed to learning, teamwork, and contributing effectively to engineering projects — I thrive in collaborative environments and enjoy turning complex concepts into working prototypes.</p>
+          </div>
+          <div style="margin-top:2rem">
+            <div class="detail-row"><i class="fas fa-user"></i><span class="detail-label">Name</span><span class="detail-val">Hin Rotana</span></div>
+            <div class="detail-row"><i class="fas fa-map-marker-alt"></i><span class="detail-label">Location</span><span class="detail-val">Phnom Penh, Cambodia</span></div>
+            <div class="detail-row"><i class="fas fa-envelope"></i><span class="detail-label">Email</span><span class="detail-val">ratanahin11@gmail.com</span></div>
+            <div class="detail-row"><i class="fas fa-phone"></i><span class="detail-label">Phone</span><span class="detail-val">010 472 889</span></div>
+            <div class="detail-row"><i class="fas fa-graduation-cap"></i><span class="detail-label">Status</span><span class="detail-val">Engineering Student</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Engineering Projects</div></div>
+            <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Certifications</div></div>
+            <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+            <div class="stat-card"><div class="stat-num">ITC</div><div class="stat-label">Institute of Technology</div></div>
+          </div>
+          <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <span class="skill-pill">Fluid Mechanics</span>
+            <span class="skill-pill">CAD / Solid Edge</span>
+            <span class="skill-pill">AutoCAD</span>
+            <span class="skill-pill">MATLAB</span>
+            <span class="skill-pill">CFD</span>
+            <span class="skill-pill">Arduino</span>
+            <span class="skill-pill">Structural Analysis</span>
+            <span class="skill-pill">Technical Drawing</span>
+          </div>
+          <div style="margin-top:1.5rem; display:flex; gap:1rem;">
+            <a class="btn-primary" href="cv.html">View Resume &nbsp;›</a>
+            <a class="btn-outline" href="contact.html">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
-
-  <footer>© 2026 HIN Rothata | Portfolio Website</footer>
-  <script src="assets/script.js"></script>
+  <footer>© 2025 HIN ROTHANA | Portfolio Website</footer>
 </body>
 </html>

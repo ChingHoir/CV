@@ -4,42 +4,103 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Projects — HIN ROTHANA</title>
-  <meta name="description" content="Hin Rotana — Mechanical Engineering student seeking an internship; experience in fluid mechanics, CAD, CFD and hands-on projects (drone simulation, wind turbine)." />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .proj-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .proj-card:hover { border-color: var(--border-blue); transform: translateY(-3px); }
+    .proj-card:hover::before { opacity: 1; }
+    .proj-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(43,127,255,0.1);
+      border: 1px solid var(--border-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--blue);
+      margin-bottom: 1rem;
+    }
+    .proj-title { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 0.5rem; }
+    .proj-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .proj-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--cyan);
+      background: rgba(0,212,255,0.07);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+    }
+  </style>
 </head>
 <body>
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <div class="logo">HIN ROTHANA</div>
-    <nav role="navigation" aria-label="Main navigation">
+    <div class="logo">HIN <span>ROTHANA</span></div>
+    <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <a href="cv.html">Resume</a>
       <a href="skills.html">Skills</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" class="active">Projects</a>
       <a href="experience.html">Experience</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <div class="hire-badge">Available for Hire</div>
   </header>
 
   <main id="main">
-    <section id="projects">
-      <h2 class="title">Projects</h2>
-      <div class="projects-container">
-        <article class="project-card">
-          <img src="project1.jpg" alt="Drone Simulation project screenshot">
-          <div class="project-info"><h3>Drone Simulation</h3><p>Aerodynamic analysis and CFD simulation project.</p></div>
-        </article>
-
-        <article class="project-card">
-          <img src="project2.jpg" alt="Mechanical Design project image">
-          <div class="project-info"><h3>Mechanical Design</h3><p>Advanced structural optimization system.</p></div>
-        </article>
+    <div class="section-wrap">
+      <div class="section-tag">Work</div>
+      <h1 class="page-title">My <span class="accent">Projects</span></h1>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="fas fa-drone-alt fa-fw"></i><i class="fas fa-wind"></i></div>
+          <div class="proj-title">Drone Aerodynamic Simulation</div>
+          <div class="proj-desc">Performed CFD simulation and aerodynamic analysis on drone geometry to study lift, drag, and airflow characteristics using MATLAB and simulation tools.</div>
+          <div class="proj-tags"><span class="proj-tag">CFD</span><span class="proj-tag">MATLAB</span><span class="proj-tag">Aerodynamics</span><span class="proj-tag">CAD</span></div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-icon"><i class="fas fa-wind"></i></div>
+          <div class="proj-title">Wind Turbine Student Project</div>
+          <div class="proj-desc">Collaborative design and analysis of a small-scale wind turbine applying fluid mechanics and structural principles to optimize energy output.</div>
+          <div class="proj-tags"><span class="proj-tag">Fluid Mechanics</span><span class="proj-tag">Structural Analysis</span><span class="proj-tag">CAD</span></div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-icon"><i class="fas fa-bolt"></i></div>
+          <div class="proj-title">Footstep Power Generation</div>
+          <div class="proj-desc">Designed and built a prototype that harvests mechanical energy from footsteps, using Arduino for power management, control logic, and energy monitoring.</div>
+          <div class="proj-tags"><span class="proj-tag">Arduino</span><span class="proj-tag">Electronics</span><span class="proj-tag">Prototyping</span></div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-icon"><i class="fas fa-robot"></i></div>
+          <div class="proj-title">Miniweel Robot</div>
+          <div class="proj-desc">Designed and assembled a miniature wheeled robot prototype integrating mechanical and electronic components, applying design and fabrication skills.</div>
+          <div class="proj-tags"><span class="proj-tag">Mechanical Design</span><span class="proj-tag">Robotics</span><span class="proj-tag">Electronics</span></div>
+        </div>
       </div>
-    </section>
+    </div>
   </main>
-
   <footer>© 2025 HIN ROTHANA | Portfolio Website</footer>
-  <script src="assets/script.js"></script>
 </body>
 </html>

@@ -4,51 +4,233 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Home — HIN ROTHANA</title>
-  <meta name="description" content="Hin Rotana — Mechanical Engineering student seeking an internship; experience in fluid mechanics, CAD, CFD and hands-on projects (drone simulation, wind turbine)." />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
-<style>
-    .home-image img {
-        width: 100%;
-        max-width: 400px;
+  <style>
+    .home-wrap {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
     }
-</style>
+    .home-left { animation: fadeUp 0.7s ease both; }
+    .home-right { animation: fadeUp 0.7s 0.2s ease both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+    .avail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 4px;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.1em;
+    }
+    .avail-tag::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: blink 1.5s infinite;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(4rem, 10vw, 7rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+    .hero-name .accent {
+      display: block;
+      color: var(--blue);
+      font-style: italic;
+    }
+    .hero-sub {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin: 1rem 0 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .hero-sub::before, .hero-sub::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Photo card */
+    .photo-card {
+      position: relative;
+    }
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-blue);
+      background: var(--bg3);
+      position: relative;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(7,9,15,0.9) 100%);
+      z-index: 1;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d1a2e, #1a2f45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--border-blue);
+    }
+    .status-card {
+      position: absolute;
+      bottom: -1rem;
+      left: -1.5rem;
+      background: rgba(13,17,23,0.92);
+      border: 1px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      backdrop-filter: blur(12px);
+      min-width: 210px;
+      z-index: 2;
+    }
+    .status-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--blue);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .status-text {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .corner-badge {
+      position: absolute;
+      top: -1rem;
+      right: -1rem;
+      background: var(--blue);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #fff;
+      text-align: center;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .home-wrap { grid-template-columns: 1fr; padding-top: 80px; }
+      .home-right { max-width: 360px; margin: 0 auto; }
+    }
+  </style>
+</head>
 <body>
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <div class="logo">HIN ROTHANA</div>
-    <nav role="navigation" aria-label="Main navigation">
-      <a href="index.html">Home</a>
+    <div class="logo">HIN <span>ROTHANA</span></div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
+      <a href="cv.html">Resume</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <div class="hire-badge">Available for Hire</div>
   </header>
 
   <main id="main">
-    <section class="home">
-      <div class="home-text">
-        <h1>HIN <br><span>ROTHANA</span></h1>
-        <h3>Industrial & Mechanical Engineer</h3>
-        <p>I am a motivated and adaptable Mechanical Engineering student with a strong foundation in fluid mechanics, structural optimization, CAD (Solid Edge, AutoCAD) and MATLAB/CFD tools. I have practical project experience — including drone aerodynamic simulation, a wind‑turbine student project and an Arduino power‑generation prototype — and enjoy turning classroom concepts into working prototypes. Fast learner, effective communicator, and collaborative team member, I am seeking an internship where I can contribute to engineering projects and continue developing my technical and design skills.</p>
-        <a class="btn" href="contact.html">Let's Connect</a>
-        <div class="socials" aria-label="Social links">
-          <a href="#" aria-label="Facebook profile"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+    <div class="home-wrap">
+      <div class="home-left">
+        <div class="avail-tag">Available for Opportunities</div>
+        <div class="hero-name">
+          HIN
+          <span class="accent">ROTHANA</span>
+        </div>
+        <div class="hero-sub">Industrial &amp; Mechanical Engineer</div>
+        <p class="hero-desc">
+          Specializing in <strong>Fluid Mechanics</strong> and <strong>Structural Analysis</strong>.
+          Developing engineering solutions that bridge theoretical principles with real-world
+          applications — from CFD drone simulations to Arduino prototypes.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="contact.html">Let's Connect &nbsp;›</a>
+          <a class="btn-outline" href="projects.html">View Projects &nbsp;›</a>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
           <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
         </div>
       </div>
-      <div class="home-image">
-        <img src="./image/Profile.jpg" alt="Photo of HIN ROTHANA, Industrial & Mechanical Engineer">
+      <div class="home-right">
+        <div class="photo-card">
+          <div class="corner-badge">ITC<br>Cambodia</div>
+          <div class="photo-frame">
+            <img src="./image/Profile.jpg" alt="Hin Rothana"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none">HR</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">System Status</div>
+            <div class="status-text">Year III Engineering Student<br>@ ITC Cambodia</div>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>© 2025 HIN ROTHANA | Portfolio Website</footer>
-  <script src="assets/script.js"></script>
 </body>
 </html>
